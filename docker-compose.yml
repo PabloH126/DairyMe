@@ -1,0 +1,52 @@
+services:
+
+  mongodb:
+    image: mongo:7
+    container_name: dairyme-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=admin123
+      - MONGO_INITDB_DATABASE=dairyme
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - dairyme-network
+
+  astro:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dairyme-app
+    ports:
+      - "4321:4321"
+    volumes:
+      - ./src:/app/src:delegated
+      - ./public:/app/public:delegated
+      - ./astro.config.mjs:/app/astro.config.mjs:delegated
+      - /app/node_modules
+      - /app/.astro
+      - /app/dist
+      - /app/.git
+      - /app/.vscode
+    environment:
+      - MONGODB_URI=mongodb://admin:admin123@mongodb:27017/dairyme?authSource=admin
+      - JWT_SECRET=92bTzqAMNzHU3O2X6Xw/eCSzbdyCxCHQI8FCxz94z8PnU8IsWBMv+6bdXjngwRAJe+4wW9Nt2bFIopHfTOgCBQ==
+      - NODE_ENV=development
+    depends_on:
+      - mongodb
+    networks:
+      - dairyme-network
+    stdin_open: true
+    tty: true
+    command: sh
+
+volumes:
+  mongodb_data:
+
+
+networks:
+  dairyme-network:
+    driver: bridge
