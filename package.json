@@ -9,6 +9,12 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.17.1"
+    "@astrojs/node": "^9.5.3",
+    "@astrojs/react": "^4.4.2",
+    "astro": "^5.17.1",
+    "bcryptjs": "^3.0.3",
+    "mongodb": "^7.1.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
   }
 }

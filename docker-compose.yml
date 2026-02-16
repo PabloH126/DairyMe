@@ -23,9 +23,6 @@ services:
     ports:
       - "4321:4321"
     volumes:
-      - ./src:/app/src:delegated
-      - ./public:/app/public:delegated
-      - ./astro.config.mjs:/app/astro.config.mjs:delegated
       - /app/node_modules
       - /app/.astro
       - /app/dist
